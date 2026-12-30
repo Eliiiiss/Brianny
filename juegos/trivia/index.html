@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160c11">
+  <meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit.">
+  <title>Trivia de nosotros — Para ti</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath fill='%23ff6fa3' d='M2 0h2v2H2zM8 0h2v2H8zM0 2h14v4H0zM2 6h10v2H2zM4 8h6v2H4zM6 10h2v2H6z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script src="../../os.js" defer></script>
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <div class="os-shell">
+    <main class="window" aria-label="Trivia de nosotros">
+      <header class="titlebar">
+        <div class="titlebar-left">
+          <span class="titlebar-icon" aria-hidden="true">
+            <svg viewBox="0 0 14 12" fill="currentColor"><path d="M2 0h2v2H2zM8 0h2v2H8zM0 2h14v4H0zM2 6h10v2H2zM4 8h6v2H4zM6 10h2v2H6z"/></svg>
+          </span>
+          <span class="titlebar-name">Para ti</span>
+        </div>
+        <div class="titlebar-right">
+          <span class="status-pill"><span class="status-led"></span>Lorem ipsum</span>
+        </div>
+      </header>
+
+      <nav class="navbar" aria-label="Navegación">
+        <a class="nav-back" href="../index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          Volver
+        </a>
+        <span class="nav-place">Juegos</span>
+      </nav>
+
+      <div class="window-body">
+        <section class="page-head">
+          <div class="breadcrumb-mini"><a href="../../index.html">Inicio</a> <span aria-hidden="true">/</span> <a href="../index.html">Juegos</a> <span aria-hidden="true">/</span> <span>Trivia</span></div>
+          <h1>Trivia de nosotros<span class="accent-pink">.</span></h1>
+          <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </section>
+
+        <div class="section-bar">
+          <h2 class="section-title">Lorem ipsum</h2>
+          <span class="counter" id="trivia-counter">5 preguntas</span>
+        </div>
+
+        <section class="trivia-app" id="trivia-app" aria-label="Trivia">
+          <div class="trivia-hud">
+            <span class="trivia-hud-status">Estado: <b id="trivia-status">Lista para jugar</b></span>
+            <span class="trivia-hud-score">Puntos: <b id="trivia-score">0</b></span>
+          </div>
+          <div class="trivia-progress" aria-hidden="true"><span id="trivia-bar"></span></div>
+
+          <div class="trivia-screen" id="trivia-start">
+            <div class="trivia-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16"/><path d="M9.5 9a2.5 2.5 0 015 0c0 1.8-2.5 2-2.5 4"/><path d="M12 16.5h.01" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+            <h2>Lorem ipsum dolor sit amet</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="trivia-actions">
+              <button class="trivia-btn trivia-btn-primary" id="trivia-start-btn" type="button">Empezar a jugar</button>
+            </div>
+          </div>
+
+          <div class="trivia-screen" id="trivia-play" hidden>
+            <div class="trivia-step-label">Pregunta <span id="trivia-step">1</span> de <span id="trivia-total">5</span></div>
+            <h2 id="trivia-question"></h2>
+            <div class="trivia-options" id="trivia-options" role="group" aria-label="Opciones"></div>
+            <p class="trivia-feedback" id="trivia-feedback" aria-live="polite"></p>
+            <div class="trivia-actions">
+              <button class="trivia-btn trivia-btn-primary" id="trivia-next" type="button" hidden>Siguiente</button>
+            </div>
+          </div>
+
+          <div class="trivia-screen" id="trivia-result" hidden>
+            <div class="trivia-icon" aria-hidden="true">
+              <svg viewBox="0 0 14 12" fill="currentColor"><path d="M2 0h2v2H2zM8 0h2v2H8zM0 2h14v4H0zM2 6h10v2H2zM4 8h6v2H4zM6 10h2v2H6z"/></svg>
+            </div>
+            <div class="trivia-step-label">Puntaje</div>
+            <h2 id="trivia-result-title">Lorem ipsum</h2>
+            <div class="trivia-final-score" id="trivia-final-score">0 / 5</div>
+            <p id="trivia-result-text"></p>
+            <div class="trivia-actions">
+              <button class="trivia-btn trivia-btn-primary" id="trivia-restart" type="button">Jugar de nuevo</button>
+              <a class="trivia-btn trivia-btn-secondary" href="../index.html">Volver a Juegos</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="love-footer">
+        <div class="love-hearts" aria-hidden="true">
+          <svg class="tone-pink" viewBox="0 0 14 12" fill="currentColor"><path d="M2 0h2v2H2zM8 0h2v2H8zM0 2h14v4H0zM2 6h10v2H2zM4 8h6v2H4zM6 10h2v2H6z"/></svg>
+          <svg class="tone-yellow" viewBox="0 0 14 12" fill="currentColor"><path d="M2 0h2v2H2zM8 0h2v2H8zM0 2h14v4H0zM2 6h10v2H2zM4 8h6v2H4zM6 10h2v2H6z"/></svg>
+          <svg class="tone-cyan" viewBox="0 0 14 12" fill="currentColor"><path d="M2 0h2v2H2zM8 0h2v2H8zM0 2h14v4H0zM2 6h10v2H2zM4 8h6v2H4zM6 10h2v2H6z"/></svg>
+        </div>
+        <p>Lorem ipsum dolor sit amet, consectetur.</p>
+      </footer>
+    </main>
+  </div>
+
+  <footer class="taskbar" aria-label="Navegación rápida">
+    <a class="task-start" href="../../index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>
+      Inicio
+    </a>
+    <span class="task-context">Trivia de nosotros</span>
+    <div class="task-tray">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+      <time class="task-clock" data-clock role="timer" aria-label="Hora">--:--</time>
+    </div>
+  </footer>
+</body>
+</html>
