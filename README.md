@@ -108,4 +108,4 @@ git commit -m "Describe brevemente tu cambio"
 git push
 ```
 
-Al hacer `git push` en `main`, GitHub Pages tarda unos 1–2 minutos en publicar la nueva versión.
+Al hacer `git push` en `main`, el workflow `.github/workflows/pages.yml` publica automáticamente en GitHub Pages en unos 1–2 minutos (fuente: **GitHub Actions**, sin Jekyll). Puedes ver el progreso en la pestaña **Actions** del repo.
